@@ -12,7 +12,11 @@ button { cursor:pointer; background:var(--azul); color:#fff; }
 .nota { font-size:.84rem; color:#55637a; }
 .error { color:#a12622; font-weight:600; }
 details { background:#fff; border:1px solid var(--borde); border-radius:10px; margin-bottom:8px; }
-summary { cursor:pointer; padding:12px; }
+summary { cursor:pointer; padding:14px; display:flex; gap:14px; justify-content:space-between; align-items:center; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+.principal { flex:1; min-width:0; }
+.lado { display:flex; flex-direction:column; align-items:flex-end; gap:6px; text-align:right; }
+.monto { font-size:1.1rem; }
 summary b { display:block; }
 .datos { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.84rem; color:#55637a; }
 .etiqueta { display:inline-block; font-size:.72rem; font-weight:700; border-radius:20px; padding:1px 8px; margin-left:6px; background:#e3f3e8; color:#1f6b45; }
@@ -23,3 +27,15 @@ summary b { display:block; }
 .producto input[type=number], .totales input { width:140px; }
 .resultado { border-radius:8px; padding:10px; margin-top:10px; background:#eef2f7; }
 .resultado.ok { background:#e3f3e8; } .resultado.no { background:#fdecea; }
+details[open] { border-color:var(--azul); box-shadow:0 4px 18px rgba(20,70,122,.14); }
+details:hover { border-color:var(--azul); }
+.pestanas { display:flex; gap:8px; margin-bottom:14px; }
+.pestanas button { background:#fff; color:var(--azul); font-weight:700; border-radius:20px; padding:8px 18px; }
+.pestanas button[aria-pressed=true] { background:var(--azul); color:#fff; }
+.insignia { font-size:.76rem; font-weight:700; border-radius:20px; padding:3px 10px; background:#eef2f7; color:#55637a; }
+.insignia.conviene { background:#1f6b45; color:#fff; }
+.insignia.completar { background:#e3f3e8; color:#1f6b45; }
+.insignia.bajo, .insignia.revisar { background:#fff1d6; color:#8a5a00; }
+.insignia.no { background:#fdecea; color:#a12622; }
+.enlaces { justify-content:space-between; }
+@media (max-width:620px) { summary { flex-direction:column; align-items:stretch; } .lado { flex-direction:row; justify-content:space-between; align-items:center; } }

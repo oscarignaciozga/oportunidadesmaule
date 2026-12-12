@@ -9,13 +9,18 @@
 <body>
 <header>
   <h1>Oportunidades Maule</h1>
-  <p>Compras Ágiles abiertas en la región: encuentra cuáles cotizar y calcula si te conviene.</p>
+  <p>Venta de bienes al Estado: las Compras Ágiles abiertas que más te convienen.</p>
 </header>
 <main>
+  <nav class="pestanas">
+    <button type="button" data-vista="recomendadas" aria-pressed="true">Recomendadas <span id="n-recomendadas"></span></button>
+    <button type="button" data-vista="todas" aria-pressed="false">Todas <span id="n-todas"></span></button>
+  </nav>
   <section class="controles">
     <label class="ancho">Buscar (separa palabras con coma) <input id="buscar" type="search" placeholder="aseo, ferretería, toner"></label>
     <label>Ordenar por
       <select id="orden">
+        <option value="atractivo">Más atractivas</option>
         <option value="cierre">Cierre más próximo</option>
         <option value="nuevas">Más recientes</option>
         <option value="monto">Mayor monto</option>
@@ -26,7 +31,7 @@
   <p id="estado" class="nota" role="status">Cargando…</p>
   <div id="lista"></div>
   <button id="mas" type="button" hidden>Ver más</button>
-  <p class="nota">Fuente: API Compra Ágil de Mercado Público (ChileCompra). Antes de cotizar, revisa la ficha y los adjuntos en mercadopublico.cl con el código de la compra. Los enlaces a Mercado Libre solo abren una búsqueda; los precios los ingresas tú.</p>
+  <p class="nota">Fuente: API Compra Ágil de Mercado Público (ChileCompra). Antes de cotizar, revisa la ficha y los adjuntos en mercadopublico.cl con el código de la compra. La página no consulta Mercado Libre en vivo: usa precios de referencia vistos el 12-12-2026 (de Mercado Libre y otras tiendas) y los que tú corrijas. El margen supone que cotizas el monto total disponible, antes del despacho si no lo ingresas.</p>
 </main>
 <script src="app.js"></script>
 </body>
