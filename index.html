@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oportunidades Maule · Compras Ágiles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Oportunidades Maule</h1>
+  <p>Compras Ágiles abiertas en la región: encuentra cuáles cotizar y calcula si te conviene.</p>
+</header>
+<main>
+  <section class="controles">
+    <label class="ancho">Buscar (separa palabras con coma) <input id="buscar" type="search" placeholder="aseo, ferretería, toner"></label>
+    <label>Ordenar por
+      <select id="orden">
+        <option value="cierre">Cierre más próximo</option>
+        <option value="nuevas">Más recientes</option>
+        <option value="monto">Mayor monto</option>
+        <option value="ofertas">Menos ofertas</option>
+      </select>
+    </label>
+  </section>
+  <p id="estado" class="nota" role="status">Cargando…</p>
+  <div id="lista"></div>
+  <button id="mas" type="button" hidden>Ver más</button>
+  <p class="nota">Fuente: API Compra Ágil de Mercado Público (ChileCompra). Antes de cotizar, revisa la ficha y los adjuntos en mercadopublico.cl con el código de la compra. Los enlaces a Mercado Libre solo abren una búsqueda; los precios los ingresas tú.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
