@@ -14,6 +14,7 @@ from pathlib import Path
 
 BASE = "https://api2.mercadopublico.cl/v2/compra-agil"
 REGION = 7  # Maule
+INTENTOS = 5
 MAX_DETALLES = 300  # tope de consultas de detalle por ejecución, para cuidar la cuota
 SALIDA = Path(__file__).resolve().parent / "data" / "compras.json"
 
@@ -34,7 +35,7 @@ def leer_ticket():
 
 def consultar(url, ticket):
     pedido = urllib.request.Request(url, headers={"ticket": ticket, "User-Agent": "buscador-compras-agiles/1.0"})
-    for intento in (1, 2, 3):
+    for intento in range(1, INTENTOS + 1):
         try:
             with urllib.request.urlopen(pedido, timeout=40) as r:
                 return json.load(r)["payload"]
@@ -43,18 +44,18 @@ def consultar(url, ticket):
                 # El límite se recarga solo: se respeta Retry-After si la espera es corta
                 espera = int(e.headers.get("Retry-After") or 30)
                 print(f"Límite de solicitudes: la API pide esperar {espera} s", flush=True)
-                if espera > 120 or intento == 3:
+                if espera > 120 or intento == INTENTOS:
                     raise SinCuota()
                 time.sleep(espera)
                 continue
             if e.code in (401, 403):
                 raise SystemExit(f"La API rechazó el ticket (HTTP {e.code})")
-            if e.code < 500 or intento == 3:
+            if e.code < 500 or intento == INTENTOS:
                 raise
-        except urllib.error.URLError:
-            if intento == 3:
+        except (OSError, ValueError):  # red, tiempo agotado o respuesta incompleta
+            if intento == INTENTOS:
                 raise
-        time.sleep(3 * intento)
+        time.sleep(5 * intento)
 
 
 def listar(ticket):
@@ -111,7 +112,13 @@ def main():
         previas = {c["codigo"]: c for c in json.loads(SALIDA.read_text(encoding="utf-8"))["compras"]}
 
     compras, pedidos, sin_cuota = [], 0, False
-    items = listar(ticket)
+    try:
+        items = listar(ticket)
+    except (OSError, ValueError, KeyError, SinCuota) as e:
+        if not previas:
+            raise
+        print(f"::warning::No se pudo consultar la lista ({e!r}). Se mantienen los datos anteriores.")
+        return
     for posicion, item in enumerate(items):
         compra = resumir(item)
         antes = previas.get(compra["codigo"])
@@ -124,7 +131,7 @@ def main():
                 time.sleep(1)
             except SinCuota:
                 sin_cuota = True
-            except urllib.error.URLError as e:
+            except (OSError, ValueError, KeyError) as e:
                 print(f"Sin detalle para {compra['codigo']}: {e}")
         compras.append(compra)
         if pedidos and pedidos % 25 == 0:
